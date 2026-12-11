@@ -28,3 +28,7 @@ node cli.cjs vi-unpack /path/licensed-converter.js vi.btr
 Converter gốc không phân phối lại; dùng file được cấp phép 5.0.0-audit-safe với SHA-256 cố định. CVSS compact chỉ nhận a-z và dấu cách; không tự bỏ hoa, dấu câu. CQN canonical có mơ hồ; vi-pack giữ nguyên source, không tuyên bố khả nghịch ngữ nghĩa tự nhiên. 
 
 Xem [đặc tả ABI](docs/ABI.md), [B27](https://github.com/xulytiengviet/B27/blob/main/FORMAT_SPEC.md), [CIR](https://github.com/xulytiengviet/CVNSS4.0-CIR), [TinyKk](https://github.com/xulytiengviet/TinyKk/blob/main/specs/unified-ecosystem.v1.json). 
+
+## BaTrit Studio — ma trận quy đổi
+
+[Trang Studio](https://xulytiengviet.github.io/BaTrit/) (cần bật GitHub Pages). Mở index.html từ bản clone để dùng ngoại tuyến. 17 profile, giới hạn 4 KiB, xác minh byte-for-byte, giữ byte 00 đầu. Dung lượng cột là UTF-8 của encoding raw. Base27 chữ giữ dấu cách; CVSS compact không tự chuyển Quốc ngữ. Các hệ số 2/3/4/8/10/16/27/36 dùng block cố định theo byte, không phải biểu diễn số nguyên tối giản.
