@@ -1,0 +1,4 @@
+# Preserve pinned converter bytes on every platform
+src/cvnss-converter.js -text
+src/batrit.cjs text eol=lf
+src/batrit-browser.js text eol=lf
