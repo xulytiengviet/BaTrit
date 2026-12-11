@@ -32,3 +32,7 @@ Xem [đặc tả ABI](docs/ABI.md), [B27](https://github.com/xulytiengviet/B27/b
 ## BaTrit Studio — ma trận quy đổi
 
 [Trang Studio](https://xulytiengviet.github.io/BaTrit/) (cần bật GitHub Pages). Mở index.html từ bản clone để dùng ngoại tuyến. 17 profile, giới hạn 4 KiB, xác minh byte-for-byte, giữ byte 00 đầu. Dung lượng cột là UTF-8 của encoding raw. Base27 chữ giữ dấu cách; CVSS compact không tự chuyển Quốc ngữ. Các hệ số 2/3/4/8/10/16/27/36 dùng block cố định theo byte, không phải biểu diễn số nguyên tối giản.
+
+## Studio 1.2
+
+External decoder, explicit BilaScript v7 byte profile, pinned vocabulary and opcode browser, static EVM/BAT-VM disassembly, local fingerprint-verified CVNSS converter. [Interop spec](docs/BILASCRIPT.md).

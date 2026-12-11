@@ -25,4 +25,5 @@ function core(){
  function format(s){s=parse(s);return s.match(/.{3}/g)?.join(" ")??""}
  return {VERSION,ALPHABET,NUMERIC,MAX,digit,index,parse,encode,decode,bytes,unbytes,utf8,fromUtf8,signed,unsign,OPS,assemble,validate,run,format};
 }
-module.exports=Object.freeze(core());
+const BaTritCore=Object.freeze(core());
+if(typeof module!=="undefined"&&module.exports)module.exports=BaTritCore;

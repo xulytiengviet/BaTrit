@@ -1,0 +1,6 @@
+# BilaScript interop (Studio 1.2)
+Pinned source: https://github.com/xulytiengviet/bilascript/tree/79dad74914cbb246a38ab365e3ff67bb2bf2c1ed. Registry extracted from spec/bila-vocabulary-v2.json, v6/vocabulary-evm.mjs, v6/compiler.mjs OPCODES, v7/core/ir.mjs allowedOps. No new canonical spellings or opcode IDs invented. Keyword/object names use exact UTF-8 byte transport, including underscores, not compact T27. EVM opcode bytes remain unchanged; BAT-VM opcodes are a separate ISA. BilaIR nodes have no assigned native opcode IDs. EVM disassembly recognizes upstream subset plus PUSH/DUP/SWAP ranges, unknowns labeled UNKNOWN. No execution or original-source recovery.
+
+T27 compact is shared (digit-13). BAT byte = balanced(byte-364); BilaScript v7 UTF-8/6 = balanced(byte-128). Both use six trits but are not wire-compatible; explicit profile required. Studio preserves raw bytes including BOM and rejects invalid UTF-8 for text preview. The BilaScript v7 upstream text decoder may strip BOM; this byte-level profile intentionally preserves it. External decoding accepts explicit prefixes, Unicode minus in trit input and omitted RFC padding as described by UI. Candidate detection is not proof of format.
+
+CVNSS converter is loaded locally only after SHA-256 and selfTest. Canonical reverse is not lossless CQN. No converter redistribution. No upstream modification.
