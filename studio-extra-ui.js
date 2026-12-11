@@ -13,8 +13,14 @@ const vi=globalThis.BaTritVietnamese;
 if(vi){
  $("oracleState").textContent="PASS · CVNSS4.0 "+vi.VERSION+" · SHA-256 (SRI) · "+vi.tests+"/23 self-tests";
  $("viRun").disabled=$("viPack").disabled=$("viUnpack").disabled=false;
- const act=fn=>{try{const text=$("viInput").value;if(text.length>49152)throw Error("Đầu vào quá dài");$("viOut").textContent=fn(text)}catch(e){$("viOut").textContent=e.message}};
- $("viRun").onclick=()=>act(text=>{let mode=$("viMode").value;if(["compact","trit","bilatrit"].includes(mode))text=a.encode("utf8",x.external(mode==="compact"?"cvss":mode,text));else if(text.length>4096)throw Error("Giới hạn 4096 ký tự");const v=vi.convert(mode==="cqn"?"cqn":"cvss",text);return JSON.stringify({...v,bilascript6:a.encode("bilatrit",new TextEncoder().encode(v.cvss))},null,2)});
+ let lastResult=null;
+ const invalidateResult=()=>{lastResult=null;$("viExport").disabled=$("viCopy").disabled=true;};
+ const act=fn=>{invalidateResult();try{const text=$("viInput").value;if(text.length>49152)throw Error("Đầu vào quá dài");$("viOut").textContent=fn(text)}catch(e){$("viOut").textContent=e.message}};
+ $("viInput").addEventListener("input",()=>{invalidateResult();$("viOut").textContent=""});
+ $("viMode").addEventListener("change",()=>{invalidateResult();$("viOut").textContent=""});
+ $("viExport").onclick=()=>{if(lastResult!==null)save(lastResult+"\n","batrit-cvnss.json","application/json;charset=utf-8")};
+ $("viCopy").onclick=()=>{if(lastResult!==null)copy(lastResult)};
+ $("viRun").onclick=()=>act(text=>{let mode=$("viMode").value;if(["compact","trit","bilatrit","b16","b64"].includes(mode))text=a.encode("utf8",x.external(mode==="compact"?"cvss":mode,text));else if(text.length>4096)throw Error("Giới hạn 4096 ký tự");const v=vi.convert(mode==="cqn"?"cqn":"cvss",text);lastResult=JSON.stringify(v,null,2);$("viExport").disabled=$("viCopy").disabled=false;return lastResult});
  $("viPack").onclick=()=>act(text=>{if(text.length>4096)throw Error("Giới hạn 4096 ký tự");const packed=vi.pack(text);if(packed.length>49152)throw Error("Gói vượt giới hạn Studio");return packed});
  $("viUnpack").onclick=()=>act(text=>vi.unpack(text));
  $("viRun").click();

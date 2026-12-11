@@ -16,7 +16,13 @@
  function convert(mode,text){checked(text);if(mode!=="cqn"&&mode!=="cvss")throw Error("Invalid CVNSS mode");
   const v=mode==="cqn"?o.fromCqn(text):o.fromCvss(text);let compact3=null;
   try{compact3=b.encode("cvss",v.cvss)}catch{}
-  return {cqn:v.cqn,cvss:v.cvss,compact3,batrit6:b.utf8(v.cvss),canonical:true};
+  const batrit6=b.utf8(v.cvss),bytes=b.unbytes(batrit6);
+  const hex=Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  let base64="";
+  for(let i=0;i<bytes.length;i+=3){const n=(bytes[i]<<16)|((bytes[i+1]??0)<<8)|(bytes[i+2]??0);base64+=alphabet[(n>>18)&63]+alphabet[(n>>12)&63]+(i+1<bytes.length?alphabet[(n>>6)&63]:"=")+(i+2<bytes.length?alphabet[n&63]:"=")}
+  const bilascript6=Array.from(bytes,n=>b.signed(n-128)).join("");
+  return {cqn:v.cqn,cvss:v.cvss,compact3,batrit6,canonical:true,bilascript6,hex,base64};
  }
  function pack(source){checked(source);return b.utf8(JSON.stringify({abi:b.VERSION,oracle:HASH,source,cvss:o.fromCqn(source).cvss}))}
  function unpack(trits){const v=JSON.parse(b.decode("utf8",trits));if(v?.abi!==b.VERSION||v.oracle!==HASH||typeof v.source!=="string"||typeof v.cvss!=="string"||o.fromCqn(v.source).cvss!==v.cvss)throw Error("Invalid CVNSS projection");return checked(v.source)}

@@ -40,3 +40,7 @@ External decoder, explicit BilaScript v7 byte profile, pinned vocabulary and opc
 ## Studio 1.3 — embedded CVNSS core
 
 Không cần upload converter. Browser dùng SRI và 23 self-tests, CLI/SDK kiểm SHA-256 trước khi nạp. Lệnh cũ nhận đường dẫn oracle vẫn tương thích. `require('.')` có API `cvnss.convert`, `cvnss.pack`, `cvnss.unpack`. Bảo toàn nguyên văn dùng pack/unpack, canonical không luôn khả nghịch. Nguồn converter: [CVNSS4.0/assets/cvnss-converter.js](https://github.com/xulytiengviet/CVNSS4.0/blob/main/assets/cvnss-converter.js), blob `1d9d336bf19d8aa59807761cf02f99f35718748e`.
+
+## Studio 1.4 — JSON output
+
+Mục CVNSS4.0 có nút Tải JSON / Sao chép JSON sau khi chuyển đổi. SDK `cvnss.convert` trả cả `hex` (uppercase) và `base64` (RFC 4648 padded) cùng `bilascript6`, mã hóa chính xác byte UTF-8 của `cvss`. Có chiều giải mã HEX/Base64 → CVSS → CQN canonical. Tải JSON UTF-8, không nén và không tự thay đổi Unicode. Pack/unpack nguyên văn vẫn là chế độ riêng.
