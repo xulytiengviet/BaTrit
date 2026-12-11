@@ -26,7 +26,7 @@ ASCII '-' = -1, '0' = 0, '+' = +1; order MSB first. d=9*(t0+1)+3*(t1+1)+(t2+1), 
 IDs 9..26 reserved and rejected. Validate full program before running. Max 100000 instructions, 4096 stack slots, 65536 emitted words. Input data <=1 MiB decoded; parser raw input <=8 MiB characters. No partial VM stdout on failure; CLI errors go to stderr and exit nonzero. File transport reads bytes, decode-file writes bytes, not executable launch. Raw transport has no embedded header, checksum or authentication: callers must bind version/profile/length and any integrity/authentication envelope externally. Do not execute arbitrary host machine bytes.
 
 ## CVNSS oracle
-5.0.0-audit-safe SHA-256 8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708. Verify SHA and selfTest before using trusted user-supplied JS. No fallback or redistribution. Compact cvss is lossless only relative to its symbols; CQN many-to-one mappings are not generally reversible. vi-pack encodes UTF-8 JSON {abi,oracle,source,cvss}; vi-unpack recomputes projection and returns exact source. This is consistency checking, not authenticity.
+5.0.0-audit-safe SHA-256 8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708. Verify SHA and selfTest before using embedded or legacy trusted user-supplied JS. No fallback. Studio 1.3 embeds the exact original under src/cvnss-converter.js; existing rights and notices are unchanged. Compact cvss is lossless only relative to its symbols; CQN many-to-one mappings are not generally reversible. vi-pack encodes UTF-8 JSON {abi,oracle,source,cvss}; vi-unpack recomputes projection and returns exact source. This is consistency checking, not authenticity.
 
 ## Golden vector
 toiy iwy vidf = +-0 00+ -++ ++- +++ -++ +00 ++- +++ +0- -++ -0- -0+

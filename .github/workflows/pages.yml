@@ -23,7 +23,8 @@ jobs:
           mkdir -p _site
           cp index.html studio-codec.js studio-ui.js studio-extra.js studio-extra-ui.js bila-registry.js _site/
           mkdir -p _site/src
-          cp src/batrit-browser.js _site/src/
+          cp src/batrit-browser.js src/cvnss-converter.js src/cvnss-core.js _site/src/
+          echo '8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708  _site/src/cvnss-converter.js' | sha256sum -c -
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

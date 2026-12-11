@@ -3,4 +3,4 @@ Pinned source: https://github.com/xulytiengviet/bilascript/tree/79dad74914cbb246
 
 T27 compact is shared (digit-13). BAT byte = balanced(byte-364); BilaScript v7 UTF-8/6 = balanced(byte-128). Both use six trits but are not wire-compatible; explicit profile required. Studio preserves raw bytes including BOM and rejects invalid UTF-8 for text preview. The BilaScript v7 upstream text decoder may strip BOM; this byte-level profile intentionally preserves it. External decoding accepts explicit prefixes, Unicode minus in trit input and omitted RFC padding as described by UI. Candidate detection is not proof of format.
 
-CVNSS converter is loaded locally only after SHA-256 and selfTest. Canonical reverse is not lossless CQN. No converter redistribution. No upstream modification.
+Studio 1.3 embeds the original CVNSS converter; browser SRI and selfTest, Node SHA-256 and selfTest. Canonical reverse is not lossless CQN. Original rights and notices are unchanged. No upstream modification.
